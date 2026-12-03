@@ -13,7 +13,7 @@ This chapter applies the **Heterogeneous Adoption Design (HAD)** framework to st
 | Task | Stata | R | Python |
 |------|-------|---|--------|
 | OLS + HC2 SE | `reg, vce(hc2)` | `sandwich` + `lmtest` | `statsmodels` (HC2) |
-| Weight decomposition | `twowayfeweights` (SSC) | `TwoWayFEWeights` (CRAN) | Not available for `fdTR` |
+| Weight decomposition | `twowayfeweights` (SSC) | `TwoWayFEWeights` (CRAN) | `twowayfeweights` |
 | F-test | `test` (built-in) | `car::linearHypothesis` | `scipy` + `f_test` |
 | HAD event-study | `did_had` (SSC) + `nprobust` (GitHub) + `gtools` (SSC) | `DIDHAD` (GitHub) + `nprobust` (CRAN) | `did-had` (PyPI) |
 
