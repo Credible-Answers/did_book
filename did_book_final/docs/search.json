@@ -524,7 +524,7 @@
     "href": "chapters/ch07.html#overview",
     "title": "Chapter 7: Designs with Variation in Treatment Dose",
     "section": "",
-    "text": "Task\nStata\nR\nPython\n\n\n\n\nOLS + HC2 SE\nreg, vce(hc2)\nsandwich + lmtest\nstatsmodels (HC2)\n\n\nWeight decomposition\ntwowayfeweights (SSC)\nTwoWayFEWeights (CRAN)\nNot available for fdTR\n\n\nF-test\ntest (built-in)\ncar::linearHypothesis\nscipy + f_test\n\n\nHAD event-study\ndid_had (SSC) + nprobust (GitHub) + gtools (SSC)\nDIDHAD (GitHub) + nprobust (CRAN)\ndid-had (PyPI)",
+    "text": "Task\nStata\nR\nPython\n\n\n\n\nOLS + HC2 SE\nreg, vce(hc2)\nsandwich + lmtest\nstatsmodels (HC2)\n\n\nWeight decomposition\ntwowayfeweights (SSC)\nTwoWayFEWeights (CRAN)\ntwowayfeweights\n\n\nF-test\ntest (built-in)\ncar::linearHypothesis\nscipy + f_test\n\n\nHAD event-study\ndid_had (SSC) + nprobust (GitHub) + gtools (SSC)\nDIDHAD (GitHub) + nprobust (CRAN)\ndid-had (PyPI)",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Chapter 7: Designs with Variation in Treatment Dose</span>"
     ]
