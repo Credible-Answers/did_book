@@ -638,7 +638,9 @@ r1     .2966552         7056    .04932318    .17481898    .37326233       0
 set.seed(1)
 out_ife <- fect(patents ~ twea, data = as.data.frame(df),
     index = c("subclass","year"),
-    method = "ife", force = "two-way", r = 2, se = TRUE)
+    method = "ife", force = "two-way",
+    r = 2, CV = FALSE, tol = 1e-4,
+    se = TRUE)
 print(out_ife)
 ```
 
@@ -814,46 +816,9 @@ Synthetic Control (Demeaned)
    Effect_20 |  1.002683   .4325257    .154933   1.850434        336
    Effect_21 |  1.456197   .5078996   .4607137    2.45168        336
 ```
-
-### R
-
-``` r
-library(haven); library(synthdid)
-load(url("https://raw.githubusercontent.com/Credible-Answers/did_book/main/cc_xd_didtextbook_2025_9_30/Data%20sets/Moser%20and%20Voena%202012/moser_voena_didtextbook.RData"))
-panel <- panel.matrices(as.data.frame(df),
-    unit = "subclass", time = "year",
-    outcome = "patents", treatment = "twea")
-
-# SC estimator
-set.seed(1)
-sc_est <- sc_estimate(panel$Y, panel$N0, panel$T0)
-cat("SC ATT:", round(sc_est, 6), "\n")
-
-# Demeaned SC
-df_dm <- df %>%
-  group_by(subclass) %>%
-  mutate(pre_mean = mean(patents[year <= 1918], na.rm = TRUE),
-         patents_demeaned = patents - pre_mean) %>%
-  ungroup()
-panel_dm <- panel.matrices(as.data.frame(df_dm),
-    unit = "subclass", time = "year",
-    outcome = "patents_demeaned", treatment = "twea")
-
-set.seed(1)
-sc_dm_est <- sc_estimate(panel_dm$Y, panel_dm$N0, panel_dm$T0)
-cat("Demeaned SC ATT:", round(sc_dm_est, 6), "\n")
-```
-
-```         
-SC ATT = 0.491647
-  (R uses synthdid package; Stata uses sdid_event — different algorithms)
-
-Demeaned SC ATT = 0.474263
-  (Matches Stata exactly: 0.474263)
-```
 :::
 
-**Result:** The demeaned SC ATT is **0.474263** in both Stata and R. The standard SC differs slightly (Stata: 0.414370, R: 0.491647) due to different implementations (`sdid_event` vs `synthdid`). SC estimators are noisier than TWFE, with some implausibly large or negative period-specific effects. The `synthdid` and `sdid_event` packages are not available in Python.
+**Result:** The demeaned SC ATT is **0.474263**. SC estimators are noisier than TWFE, with some implausibly large or negative period-specific effects. The `synthdid` and `sdid_event` packages are not available in Python.
 
 ### Figure 4.4: SC vs TWFE estimates
 

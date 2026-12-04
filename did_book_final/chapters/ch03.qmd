@@ -11,6 +11,7 @@ The Trading with the Enemy Act (TWEA) allowed US firms to use German-owned paten
 ------------------------------------------------------------------------
 
 ## Panel View {.unnumbered}
+Let's use `panelview` to visualize the treatment status of each subclass over time.
 
 ::: panel-tabset
 ### Stata
@@ -29,11 +30,13 @@ graph export "figures/ch03_panelview_stata.png", replace width(1200)
 
 ``` r
 library(panelView)
+library(ggplot2)
 load(url("https://raw.githubusercontent.com/Credible-Answers/did_book/main/cc_xd_didtextbook_2025_9_30/Data%20sets/Moser%20and%20Voena%202012/moser_voena_didtextbook.RData"))
-png("figures/ch03_panelview_R.png", width = 1000, height = 600)
-panelview(patents ~ twea, data = df, index = c("subclass", "year"), type = "treat",
-          main = "Moser & Voena (2012)", ylab = "")
-dev.off()
+dir.create("figures", showWarnings = FALSE)
+p <- panelview(patents ~ twea, data = df, index = c("subclass", "year"), type = "treat",
+               by.timing = TRUE, display.all = TRUE, axis.lab = "time",
+               main = "Treatment Status: Moser & Voena (2012)", xlab = "Year", ylab = "")
+ggsave("figures/ch03_panelview_R.png", p, width = 12, height = 7, dpi = 150)
 ```
 
 <img src="../figures/ch03_panelview_R.png" alt="Treatment Status (R)" width="100%"/>
@@ -780,8 +783,9 @@ print(m5.summary())
 RMSE: 1.337 R2: 0.026 R2 Within: 0.001
 ```
 :::
+### Comparison of two ES-TWFER estimators
 
-### Figure 3.5: Comparison of two ES-TWFER estimators
+Let's put the two event-study graphs together in a single figure, and then use it to answer the questions below.
 
 ::: panel-tabset
 ### Stata
@@ -1033,5 +1037,4 @@ Bottom and top decile of effects: [0.336320, 0.948113]
 ```
 :::
 
-**Result:** The treated group has a larger variance ($\hat{\sigma}_1 = 2.01 > \hat{\sigma}_0 = 1.77$). The implied SD of treatment effects is $\approx 0.239$, and the bottom and top deciles of subclass-specific effects are respectively equal to 0.336 and 0.948.
-**version 2909**
+**Result:** The treated group has a larger variance ($\hat{\sigma}_1 = 2.01 > \hat{\sigma}_0 = 1.77$). The implied SD of treatment effects is $\approx 0.239$. Under normal assumptions, the bottom and top deciles of subclass-specific effects are respectively equal to 0.336 and 0.948.
