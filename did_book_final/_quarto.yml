@@ -5,6 +5,14 @@ project:
 book:
   title: "Causal Inference with Differences-in-Differences: Credible Answers to Hard Questions"
   author: "Anzony Quispe Rojas"
+  navbar:
+    title: false
+    background: "#205a80"
+    foreground: "#ffffff"
+    collapse: false
+    left:
+      - text: "← Credible Answers home"
+        href: https://credible-answers.github.io/
   chapters:
     - index.qmd
     - chapters/ch03.qmd
