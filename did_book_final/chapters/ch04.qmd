@@ -649,7 +649,7 @@ IFE ATT = 0.296834
 ```
 :::
 
-**Result:** The ATT is **0.296655** (Stata) and **0.296834** (R) — virtually identical (bootstrap variability). The `fect` package is not available in Python.
+**Result:** The ATT is **0.296655** (Stata) and **0.296834** (R) — virtually identical. The `fect` package is not available in Python.
 
 ### Figure 4.3: TWFE vs IFE estimates
 
