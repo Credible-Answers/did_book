@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap");
+
+/* Credible Answers book and tutorial pages */
+:root {
+  --bs-body-bg: #f7f6f2;
+  --bs-body-color: #1a1a18;
+  --bs-body-font-family: "DM Sans", sans-serif;
+  --bs-font-monospace: "DM Mono", monospace;
+  --bs-link-color: #205a80;
+  --bs-link-color-rgb: 32, 90, 128;
+  --bs-link-hover-color: #163f5b;
+  --bs-link-hover-color-rgb: 22, 63, 91;
+}
+body {font-family: var(--bs-body-font-family); background-color: var(--bs-body-bg);}
+main :is(h1,h2,h3,h4), .sidebar-title {
+  color: #205a80;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+#quarto-sidebar {background: #e8f2f8; border-color: #c1d9e8;}
+#quarto-sidebar .sidebar-title a,
+#quarto-sidebar .sidebar-link:hover,
+#quarto-sidebar .sidebar-link.active {color: #205a80;}
+#quarto-sidebar .sidebar-link.active {font-weight: 700;}
+#quarto-header .quarto-secondary-nav {background: #205a80; color: white;}
+#quarto-header .quarto-secondary-nav :is(a,button) {color: inherit;}
+#TOC .nav-link.active {color: #205a80; border-left-color: #205a80;}

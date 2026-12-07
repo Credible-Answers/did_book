@@ -18,6 +18,7 @@ book:
 format:
   html:
     theme: cosmo
+    css: credible-answers.css
     toc: true
     code-fold: false
     code-tools: false
