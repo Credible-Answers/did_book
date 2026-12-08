@@ -124,7 +124,7 @@
     "href": "index.html",
     "title": "Causal Inference with Differences-in-Differences: Credible Answers to Hard Questions",
     "section": "",
-    "text": "Preface\nThis book provides complete, executable solutions to all Computer Questions (coding exercises) from: &gt; Causal Inference with Differences-in-Differences: Credible Answers to Hard Questions &gt; by Clément de Chaisemartin & Xavier D’Haultfœuille (Princeton University Press, forthcoming)\nEvery exercise is solved in three programming languages — Stata, R, and Python — and the code executes directly inside this book, producing outputs, tables, and graphs so the reader can verify that results are exactly the same across all three languages.\nEach chapter is presented in three separate pages, one per language, so that all outputs are generated live.",
+    "text": "Preface\nThis book provides complete, executable solutions to all Computer Questions (coding exercises) from: &gt; Causal Inference with Differences-in-Differences: Credible Answers to Hard Questions &gt; by Clément de Chaisemartin & Xavier D’Haultfœuille (Princeton University Press)\nEvery exercise is solved in three programming languages — Stata, R, and Python — and the code executes directly inside this book, producing outputs, tables, and graphs so the reader can verify that results are exactly the same across all three languages.\nEach chapter is presented in three separate pages, one per language, so that all outputs are generated live.",
     "crumbs": [
       "Preface"
     ]
