@@ -1,3 +1,9 @@
+---
+include-in-header:
+  text: |
+    <link rel="canonical" href="https://credible-answers.github.io/did_book/">
+---
+
 # Preface {.unnumbered}
 
 This book provides complete, executable solutions to all **Computer Questions** (coding exercises) from:
